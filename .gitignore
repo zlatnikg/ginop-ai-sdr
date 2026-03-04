@@ -1,0 +1,12 @@
+.env
+node_modules/
+data/
+artifacts/
+credentials/
+*.log
+.DS_Store
+node_modules/
+.env
+credentials/
+data/*.db
+artifacts/

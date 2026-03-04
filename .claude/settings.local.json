@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(while ! grep -q \"Enrich Complete\" /private/tmp/claude-501/-Users-zlatnik-Documents-Coding-Claude-scraper/tasks/bfafd24.output)",
+      "Bash(do sleep 30)",
+      "Bash(done)",
+      "Bash(while ! grep -q \"Enrich Complete\" /private/tmp/claude-501/-Users-zlatnik-Documents-Coding-Claude-scraper/tasks/b8ca636.output)",
+      "Bash(do sleep 60)",
+      "WebFetch(domain:docs.apollo.io)",
+      "WebFetch(domain:docs.instantly.ai)",
+      "WebFetch(domain:developer.instantly.ai)",
+      "WebFetch(domain:docs.usebouncer.com)",
+      "Bash(/Users/zlatnik/.nvm/versions/node/v24.13.1/bin/node src/apollo.js --limit 3)",
+      "Bash(/Users/zlatnik/.nvm/versions/node/v24.13.1/bin/node src/apollo.js --limit 15)",
+      "Bash(/Users/zlatnik/.nvm/versions/node/v24.13.1/bin/node -e \":*)",
+      "Bash(/Users/zlatnik/.nvm/versions/node/v24.13.1/bin/node src/apollo.js --limit 10)",
+      "Bash(/Users/zlatnik/.nvm/versions/node/v24.13.1/bin/node src/apollo.js --limit 300)",
+      "Bash(while ! grep -q \"Apollo Search Complete\" /private/tmp/claude-501/-Users-zlatnik-Documents-Coding-Claude-scraper/tasks/b90542b.output)",
+      "Bash(node -e \":*)",
+      "Bash(node src/apollo.js --limit 100)",
+      "Bash(node src/reenrich-leads.js --limit 10)",
+      "Bash(node src/apollo.js --limit 10)",
+      "Bash(node src/apollo.js --limit 25)",
+      "Bash(node src/verify.js)",
+      "Bash(node src/instantly.js --limit 3)",
+      "Bash(node src/instantly.js)"
+    ]
+  }
+}
