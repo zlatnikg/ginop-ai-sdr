@@ -69,12 +69,33 @@ async function ensureTab(tabName, headers) {
       });
       log(`Added headers to ${tabName}`);
     } else {
-      // Verify headers exist
+      // Ensure enough columns and verify headers
+      const sheet = meta.data.sheets.find(s => s.properties.title === tabName);
+      const currentCols = sheet?.properties?.gridProperties?.columnCount || 26;
+      if (currentCols < headers.length + 5) {
+        await sheets.spreadsheets.batchUpdate({
+          spreadsheetId: GOOGLE_SHEET_ID,
+          requestBody: {
+            requests: [{
+              updateSheetProperties: {
+                properties: {
+                  sheetId: sheet.properties.sheetId,
+                  gridProperties: { columnCount: headers.length + 5 },
+                },
+                fields: 'gridProperties.columnCount',
+              },
+            }],
+          },
+        });
+      }
       const res = await sheets.spreadsheets.values.get({
         spreadsheetId: GOOGLE_SHEET_ID,
-        range: `${tabName}!A1:Z1`,
+        range: `${tabName}!A1:${colLetter(headers.length)}1`,
       });
-      if (!res.data.values || res.data.values.length === 0) {
+      const existingHeaders = res.data.values?.[0] || [];
+      const headersMatch = existingHeaders.length >= headers.length &&
+        headers.every((h, i) => (existingHeaders[i] || '').trim() === (h || '').trim());
+      if (!headersMatch) {
         await sheets.spreadsheets.values.update({
           spreadsheetId: GOOGLE_SHEET_ID,
           range: `${tabName}!A1`,

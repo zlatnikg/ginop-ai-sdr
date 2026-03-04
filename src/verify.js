@@ -314,7 +314,14 @@ async function main() {
         pushUpdate(bouncerUpdates, sheetRowNum, 'email_status', r.status);
         pushUpdate(bouncerUpdates, sheetRowNum, 'outreach_status', r.newOutreachStatus);
       }
+    } else if (r.status === 'error') {
+      // API/network error — do NOT move to linkedin_only; leave in leads for retry
+      for (const { sheetRowNum } of r.rows) {
+        pushUpdate(bouncerUpdates, sheetRowNum, 'bouncer_status', 'error');
+        pushUpdate(bouncerUpdates, sheetRowNum, 'notes', 'Bouncer API error — retry later');
+      }
     } else {
+      // Bouncer returned score < threshold — move to linkedin_only
       for (const { row, sheetRowNum } of r.rows) {
         toMoveToLinkedIn.push({ row, sheetRowNum, score: r.score, status: r.status });
       }

@@ -210,9 +210,9 @@ async function main() {
 
   if (dryRun) {
     missing.slice(0, 15).forEach((lead, i) => {
-      const cleaned = sheetByEmail.get((lead.email || '').toLowerCase())
-        || cleanCompanyName(lead.company_name || '');
-      log(`  ${i + 1}. ${lead.email} | ${(lead.company_name || '').slice(0, 35)} → "${cleaned.slice(0, 35)}"`);
+      const sheetEntry = sheetByEmail.get((lead.email || '').toLowerCase());
+      const cleaned = (sheetEntry?.cleaned ?? cleanCompanyName(lead.company_name || '')) || '';
+      log(`  ${i + 1}. ${lead.email} | ${(lead.company_name || '').slice(0, 35)} → "${String(cleaned).slice(0, 35)}"`);
     });
     if (missing.length > 15) log(`  ... and ${missing.length - 15} more`);
     log('Run without --dry-run to append to sheet and update Instantly.');
